@@ -1,0 +1,76 @@
+/* ─── Partners row — horizontal, responsive ──────────────── */
+.partners-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2.5rem;
+}
+
+/* ─── Each partner item ──────────────────────────────────── */
+.partner-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 0 1 auto;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.partner-item:hover {
+    transform: translateY(-4px);
+}
+
+/* ─── Name label (ABOVE the image) ───────────────────────── */
+.partner-name {
+    font-size: 0.72rem;
+    color: #64748b;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.partner-item:hover .partner-name {
+    color: #64ffda;
+}
+
+/* ─── Image container — responsive, no fixed px ──────────── */
+.partner-img-box {
+    width: 5rem;
+    /* 80px at default, scales with rem */
+    height: 3rem;
+    /* 48px at default */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.partner-img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1) opacity(0.7);
+    transition: filter 0.4s ease;
+}
+
+.partner-item:hover .partner-img-box img {
+    filter: brightness(0) invert(1) opacity(1) sepia(1) saturate(4) hue-rotate(120deg);
+}
+
+/* ─── Responsive: slightly smaller on mobile ─────────────── */
+@media (max-width: 640px) {
+    .partners-row {
+        gap: 1.5rem;
+    }
+
+    .partner-img-box {
+        width: 4rem;
+        height: 2.5rem;
+    }
+
+    .partner-name {
+        font-size: 0.65rem;
+    }
+}

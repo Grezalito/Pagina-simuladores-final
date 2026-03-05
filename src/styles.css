@@ -1,0 +1,367 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts ─────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;600&display=swap');
+
+/* ─── Global ────────────────────────────────────────────── */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    cursor: none;
+    /* hidden for custom cursor */
+}
+
+body {
+    @apply bg-navy text-slate font-sans;
+    overflow-x: hidden;
+}
+
+/* ─── Custom Cursor (Pagani / luxury style) ─────────────── */
+.cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: #64ffda;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+    mix-blend-mode: difference;
+}
+
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(100, 255, 218, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+        width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.3s ease;
+}
+
+.cursor-ring.hovering {
+    width: 56px;
+    height: 56px;
+    border-color: rgba(100, 255, 218, 0.9);
+    background: rgba(100, 255, 218, 0.04);
+}
+
+/* ─── Apple Easing Reveal Utilities ─────────────────────── */
+/* Apple's "ease out expo" — feels deliberate and premium */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-left.revealed {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ─── Shimmer / Metallic Text (Rolex style) ─────────────── */
+.shimmer-text {
+    background: linear-gradient(90deg,
+            #64ffda 0%,
+            #a8fff0 30%,
+            #ffffff 48%,
+            #a8fff0 65%,
+            #4facfe 80%,
+            #64ffda 100%);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmerMove 4s linear infinite;
+}
+
+@keyframes shimmerMove {
+    0% {
+        background-position: 300% center;
+    }
+
+    100% {
+        background-position: -300% center;
+    }
+}
+
+/* ─── Gold accent line ───────────────────────────────────── */
+.luxury-line {
+    display: block;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #64ffda 40%, #4facfe 60%, transparent);
+    transform: scaleX(0);
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: center;
+}
+
+.luxury-line.revealed {
+    transform: scaleX(1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-navy;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-lightestnavy border-2 border-navy rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-teal;
+}
+
+/* Animations */
+.animate-fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-fade-in.animate__active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-slide-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-slide-left.animate__active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.animate-slide-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-slide-right.animate__active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Glass Effect Premium */
+.glass {
+    background: rgba(10, 25, 47, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+}
+
+.glass-premium {
+    background: linear-gradient(135deg, rgba(17, 34, 64, 0.8) 0%, rgba(10, 25, 47, 0.9) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(100, 255, 218, 0.15);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Text Gradients */
+.text-gradient {
+    background: linear-gradient(90deg, #64ffda 0%, #4facfe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-gradient-hover:hover {
+    background: linear-gradient(90deg, #64ffda 0%, #00f2fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Button & Element Glows */
+.glow-on-hover {
+    transition: all 0.3s ease;
+}
+
+.glow-on-hover:hover {
+    box-shadow: 0 0 15px rgba(100, 255, 218, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    @apply bg-teal text-navy font-bold rounded-lg px-6 py-3 transition-all duration-300;
+}
+
+.btn-primary:hover {
+    @apply bg-white;
+    box-shadow: 0 0 20px rgba(100, 255, 218, 0.6);
+}
+
+.btn-secondary {
+    @apply border-2 border-teal text-teal font-bold rounded-lg px-6 py-3 transition-all duration-300 bg-transparent;
+}
+
+.btn-secondary:hover {
+    @apply bg-teal/10;
+    box-shadow: 0 0 15px rgba(100, 255, 218, 0.2);
+}
+
+/* Timeline */
+.timeline {
+    @apply relative max-w-6xl mx-auto;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    @apply bg-teal top-0 bottom-0 left-1/2 -ml-[3px];
+}
+
+.timeline-item {
+    @apply py-2 px-10 relative w-1/2 box-border;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    @apply bg-white border-4 border-teal rounded-full top-[15px] z-10;
+}
+
+.timeline-item.left {
+    left: 0;
+}
+
+.timeline-item.right {
+    left: 50%;
+}
+
+.timeline-item.left::after {
+    right: -10px;
+}
+
+.timeline-item.right::after {
+    left: -10px;
+}
+
+@media screen and (max-width: 768px) {
+    .timeline::after {
+        left: 31px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+
+    .timeline-item::after {
+        left: 21px;
+    }
+
+    .timeline-item.right {
+        left: 0%;
+    }
+}
+
+/* Flatpickr Customization */
+.flatpickr-calendar {
+    @apply bg-lightnavy border border-teal text-white shadow-lg rounded-lg font-sans !important;
+}
+
+.flatpickr-day {
+    @apply text-white rounded transition-colors !important;
+}
+
+.flatpickr-day.today {
+    @apply border-teal text-teal !important;
+}
+
+.flatpickr-day.selected {
+    @apply bg-teal border-teal text-navy font-bold !important;
+}
+
+.flatpickr-day:hover {
+    @apply bg-lightestnavy text-white !important;
+}
+
+.flatpickr-weekday {
+    @apply text-white !important;
+}
+
+.flatpickr-monthDropdown-months,
+.numInputWrapper {
+    @apply text-teal font-bold !important;
+}
+
+/* --- Nuevos Estilos Premium (UX/UI Analysis Implementation) --- */
+
+/* Tipografía Display - Orbitron = eTech-style font */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap');
+
+/* Botón Premium "Neon" */
+.btn-premium {
+    background: linear-gradient(135deg, #64ffda 0%, #48bfe3 100%);
+    color: #0a192f;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.4s ease;
+    @apply font-bold tracking-wide uppercase text-sm;
+}
+
+.btn-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #48bfe3 0%, #64ffda 100%);
+    z-index: -1;
+    transition: opacity 0.4s ease;
+    opacity: 0;
+}
+
+.btn-premium:hover::before {
+    opacity: 1;
+}
+
+.btn-premium:hover {
+    box-shadow: 0 0 25px rgba(100, 255, 218, 0.6);
+    transform: translateY(-2px);
+}
+
+/* Efecto Neon Text */
+.text-neon {
+    text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+}

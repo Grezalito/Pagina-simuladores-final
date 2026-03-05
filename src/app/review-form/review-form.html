@@ -1,0 +1,99 @@
+<div class="review-form-container">
+  <div class="form-card">
+    <h1>Déjanos tu Reseña</h1>
+    <p class="subtitle">Tu opinión es muy importante para nosotros</p>
+
+    @if (submitSuccess) {
+      <div class="success-message">
+        <div class="success-icon">✓</div>
+        <h2>¡Gracias por tu reseña!</h2>
+        <p>Tu opinión ha sido registrada exitosamente.</p>
+      </div>
+    } @else {
+      <form [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
+        
+        <!-- Company Name -->
+        <div class="form-group">
+          <label for="company_name">Nombre de la Empresa *</label>
+          <input 
+            type="text" 
+            id="company_name" 
+            formControlName="company_name"
+            placeholder="Ej: Acme Corporation"
+            [class.error]="reviewForm.get('company_name')?.invalid && reviewForm.get('company_name')?.touched"
+          />
+          @if (reviewForm.get('company_name')?.invalid && reviewForm.get('company_name')?.touched) {
+            <span class="error-message">El nombre de la empresa es requerido</span>
+          }
+        </div>
+
+        <!-- Rating -->
+        <div class="form-group">
+          <label>Calificación *</label>
+          <div class="star-rating">
+            @for (star of stars; track star) {
+              <button 
+                type="button"
+                class="star"
+                [class.filled]="star <= reviewForm.get('rating')?.value"
+                [class.hovered]="star <= hoveredRating"
+                (click)="setRating(star)"
+                (mouseenter)="hoveredRating = star"
+                (mouseleave)="hoveredRating = 0"
+              >
+                ★
+              </button>
+            }
+          </div>
+          @if (reviewForm.get('rating')?.invalid && reviewForm.get('rating')?.touched) {
+            <span class="error-message">Por favor selecciona una calificación</span>
+          }
+        </div>
+
+        <!-- Comment -->
+        <div class="form-group">
+          <label for="comment">Comentario</label>
+          <textarea 
+            id="comment" 
+            formControlName="comment"
+            rows="5"
+            placeholder="Cuéntanos sobre tu experiencia..."
+            maxlength="2000"
+          ></textarea>
+          <span class="char-count">{{ reviewForm.get('comment')?.value?.length || 0 }} / 2000</span>
+        </div>
+
+        <!-- Visit Date -->
+        <div class="form-group">
+          <label for="visit_date">Fecha de Visita</label>
+          <input 
+            type="date" 
+            id="visit_date" 
+            formControlName="visit_date"
+          />
+        </div>
+
+        <!-- Error Message -->
+        @if (submitError) {
+          <div class="error-alert">
+            {{ submitError }}
+          </div>
+        }
+
+        <!-- Submit Button -->
+        <button 
+          type="submit" 
+          class="submit-btn"
+          [disabled]="reviewForm.invalid || isSubmitting"
+        >
+          @if (isSubmitting) {
+            <span class="spinner"></span>
+            Enviando...
+          } @else {
+            Enviar Reseña
+          }
+        </button>
+      </form>
+    }
+  </div>
+</div>

@@ -1,0 +1,145 @@
+<section id="contact" style="padding: 80px 0; background: #112240; position: relative; overflow: hidden;">
+    <!-- Background accents -->
+    <div
+        style="position: absolute; top: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(100,255,218,0.04), transparent 70%); pointer-events: none;">
+    </div>
+    <div
+        style="position: absolute; bottom: -100px; right: -100px; width: 350px; height: 350px; background: radial-gradient(circle, rgba(72,191,227,0.03), transparent 70%); pointer-events: none;">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6" style="position: relative; z-index: 10;">
+
+        <!-- Header -->
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h2
+                style="font-family: 'Orbitron', sans-serif; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; color: #ffffff; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 12px 0;">
+                Contacto</h2>
+            <p style="font-size: 1.05rem; color: #8892b0; max-width: 600px; margin: 0 auto 16px;">
+                Escribinos y te respondemos a la brevedad.
+            </p>
+            <div
+                style="width: 80px; height: 3px; background: linear-gradient(90deg, #64ffda, #48bfe3); margin: 0 auto; border-radius: 4px;">
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-10 items-stretch">
+
+            <!-- Formulario -->
+            <div class="lg:w-3/5">
+                <form (ngSubmit)="onSubmit()"
+                    style="background: rgba(10,25,47,0.8); backdrop-filter: blur(20px); border: 1px solid rgba(100,255,218,0.12); border-radius: 20px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(100,255,218,0.08);">
+
+                    <div class="flex flex-col md:flex-row gap-5 mb-5">
+                        <div class="flex-1">
+                            <label
+                                style="display: block; color: #64ffda; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.05em; text-transform: uppercase;">Nombre</label>
+                            <input type="text" [(ngModel)]="formData.name" name="name" placeholder="Tu nombre completo"
+                                style="width: 100%; background: rgba(17,34,64,0.8); border: 1px solid rgba(100,255,218,0.15); border-radius: 12px; padding: 14px 18px; color: #ccd6f6; font-size: 0.95rem; outline: none; transition: all 0.3s;"
+                                required>
+                        </div>
+                        <div class="flex-1">
+                            <label
+                                style="display: block; color: #64ffda; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.05em; text-transform: uppercase;">Email</label>
+                            <input type="email" [(ngModel)]="formData.email" name="email" placeholder="tu&#64;email.com"
+                                style="width: 100%; background: rgba(17,34,64,0.8); border: 1px solid rgba(100,255,218,0.15); border-radius: 12px; padding: 14px 18px; color: #ccd6f6; font-size: 0.95rem; outline: none; transition: all 0.3s;"
+                                required>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label
+                            style="display: block; color: #64ffda; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.05em; text-transform: uppercase;">Organización
+                            (opcional)</label>
+                        <input type="text" [(ngModel)]="formData.department" name="department"
+                            placeholder="Tu empresa u organización"
+                            style="width: 100%; background: rgba(17,34,64,0.8); border: 1px solid rgba(100,255,218,0.15); border-radius: 12px; padding: 14px 18px; color: #ccd6f6; font-size: 0.95rem; outline: none; transition: all 0.3s;">
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <label
+                            style="display: block; color: #64ffda; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.05em; text-transform: uppercase;">Mensaje</label>
+                        <textarea [(ngModel)]="formData.message" name="message" rows="5"
+                            placeholder="¿En qué podemos ayudarte?"
+                            style="width: 100%; background: rgba(17,34,64,0.8); border: 1px solid rgba(100,255,218,0.15); border-radius: 12px; padding: 14px 18px; color: #ccd6f6; font-size: 0.95rem; outline: none; transition: all 0.3s; resize: vertical; min-height: 120px;"
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" [disabled]="isSubmitting"
+                        style="width: 100%; padding: 16px 24px; background: linear-gradient(135deg, #64ffda, #48bfe3); color: #0a192f; font-weight: 800; font-size: 1rem; border: none; border-radius: 12px; cursor: pointer; letter-spacing: 0.05em; text-transform: uppercase; transition: all 0.3s; box-shadow: 0 4px 15px rgba(100,255,218,0.2);"
+                        [style.opacity]="isSubmitting ? 0.6 : 1">
+                        <span style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="bi bi-send-fill"></i>
+                            {{ isSubmitting ? 'Enviando...' : 'Enviar Mensaje' }}
+                        </span>
+                    </button>
+
+                    <!-- Success -->
+                    <div *ngIf="submitSuccess"
+                        style="margin-top: 16px; padding: 16px; background: rgba(100,255,218,0.15); border: 1px solid #64ffda; border-radius: 12px; color: #64ffda; text-align: center; font-weight: 600;">
+                        ✅ ¡Mensaje enviado! Te responderemos a la brevedad.
+                    </div>
+
+                    <!-- Error -->
+                    <div *ngIf="submitError"
+                        style="margin-top: 16px; padding: 16px; background: rgba(239,68,68,0.15); border: 1px solid #ef4444; border-radius: 12px; color: #f87171; text-align: center;">
+                        {{ submitError }}
+                    </div>
+                </form>
+            </div>
+
+            <!-- Info cards -->
+            <div class="lg:w-2/5 flex flex-col gap-5 justify-center">
+
+                <div
+                    style="background: rgba(17,34,64,0.6); border: 1px solid rgba(100,255,218,0.08); border-radius: 16px; padding: 24px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.3s;">
+                    <div
+                        style="width: 48px; height: 48px; min-width: 48px; border-radius: 12px; background: rgba(100,255,218,0.08); display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-geo-alt-fill" style="color: #64ffda; font-size: 1.3rem;"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1rem; font-weight: 700; color: #fff; margin: 0 0 4px;">Ubicación</h3>
+                        <p style="font-size: 0.85rem; color: #8892b0; margin: 0; line-height: 1.5;">Ruta Nacional 8 Km
+                            270, Venado Tuerto, Santa Fe, Argentina.</p>
+                    </div>
+                </div>
+
+                <div
+                    style="background: rgba(17,34,64,0.6); border: 1px solid rgba(100,255,218,0.08); border-radius: 16px; padding: 24px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.3s;">
+                    <div
+                        style="width: 48px; height: 48px; min-width: 48px; border-radius: 12px; background: rgba(100,255,218,0.08); display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-envelope-fill" style="color: #64ffda; font-size: 1.3rem;"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1rem; font-weight: 700; color: #fff; margin: 0 0 4px;">Email</h3>
+                        <p style="font-size: 0.85rem; color: #8892b0; margin: 0;">alangrieve.2015&#64;gmail.com</p>
+                    </div>
+                </div>
+
+                <div
+                    style="background: rgba(17,34,64,0.6); border: 1px solid rgba(100,255,218,0.08); border-radius: 16px; padding: 24px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.3s;">
+                    <div
+                        style="width: 48px; height: 48px; min-width: 48px; border-radius: 12px; background: rgba(100,255,218,0.08); display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-clock-fill" style="color: #64ffda; font-size: 1.3rem;"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1rem; font-weight: 700; color: #fff; margin: 0 0 4px;">Horarios</h3>
+                        <p style="font-size: 0.85rem; color: #8892b0; margin: 0;">Lunes a Viernes: A conveniencia</p>
+                    </div>
+                </div>
+
+                <div
+                    style="background: rgba(17,34,64,0.6); border: 1px solid rgba(100,255,218,0.08); border-radius: 16px; padding: 24px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.3s;">
+                    <div
+                        style="width: 48px; height: 48px; min-width: 48px; border-radius: 12px; background: rgba(100,255,218,0.08); display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-telephone-fill" style="color: #64ffda; font-size: 1.3rem;"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1rem; font-weight: 700; color: #fff; margin: 0 0 4px;">Teléfono</h3>
+                        <p style="font-size: 0.85rem; color: #8892b0; margin: 0;">+54 3462 555-1234</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,199 @@
+/* Hero Section - Code-generated texture background */
+:host {
+    display: block;
+}
+
+/* Animated grid texture */
+.hero-grid-texture {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(100, 255, 218, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 255, 218, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+}
+
+@keyframes gridShift {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 60px 60px;
+    }
+}
+
+/* Floating orbs */
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: orbFloat 8s ease-in-out infinite alternate;
+}
+
+.hero-orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(100, 255, 218, 0.3), transparent 70%);
+    top: -10%;
+    right: -5%;
+    animation-delay: 0s;
+}
+
+.hero-orb-2 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(72, 191, 227, 0.25), transparent 70%);
+    bottom: -10%;
+    left: -5%;
+    animation-delay: -3s;
+}
+
+.hero-orb-3 {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(100, 255, 218, 0.15), transparent 70%);
+    top: 40%;
+    left: 30%;
+    animation-delay: -5s;
+}
+
+@keyframes orbFloat {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(30px, -30px) scale(1.1);
+    }
+}
+
+/* Scan line effect */
+.hero-scanline {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+            transparent,
+            transparent 3px,
+            rgba(100, 255, 218, 0.01) 3px,
+            rgba(100, 255, 218, 0.01) 4px);
+    pointer-events: none;
+}
+
+/* Particle dots */
+.hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(100, 255, 218, 0.6);
+    border-radius: 50%;
+    animation: particleRise linear infinite;
+}
+
+@keyframes particleRise {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-10vh) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Title font - Ethnocentric style */
+.hero-title {
+    font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 900;
+    text-shadow:
+        0 0 30px rgba(100, 255, 218, 0.3),
+        0 0 60px rgba(100, 255, 218, 0.1);
+}
+
+.hero-subtitle-badge {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* ─── Staggered entry animations (Apple ease out expo) ───── */
+@keyframes heroFadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(48px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-animate {
+    opacity: 0;
+    animation: heroFadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-animate-1 {
+    animation-delay: 0.1s;
+}
+
+.hero-animate-2 {
+    animation-delay: 0.35s;
+}
+
+.hero-animate-3 {
+    animation-delay: 0.55s;
+}
+
+.hero-animate-4 {
+    animation-delay: 0.75s;
+}
+
+.hero-animate-5 {
+    animation-delay: 0.95s;
+}
+
+/* ─── CTA Buttons — liquid fill (Pagani style) ───────────── */
+.btn-liquid {
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    z-index: 1;
+}
+
+.btn-liquid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(-101%);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: -1;
+}
+
+.btn-liquid:hover::before {
+    transform: translateX(0);
+}
+
+/* ─── Orb scale up on scroll ─────────────────────────────── */
+.hero-orb {
+    will-change: transform;
+}

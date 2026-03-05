@@ -1,0 +1,41 @@
+<section id="appointments" class="py-20 bg-lightnavy text-white relative z-10">
+    <div class="max-w-4xl mx-auto px-6 text-center animate__animated animate-fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Agenda tu Reunión Estratégica</h2>
+        <p class="text-lg mb-10 text-slate">Completa el siguiente formulario y nos pondremos en contacto contigo para
+            coordinar una reunión productiva.</p>
+
+        <form class="grid gap-6 max-w-2xl mx-auto text-left" (submit)="onSubmit($event)">
+            <div>
+                <label class="block mb-2 font-semibold">Nombre</label>
+                <input name="name" type="text" placeholder="Tu nombre completo"
+                    class="w-full px-4 py-3 rounded-lg bg-lightestnavy text-white form-input" required>
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold">Correo electrónico</label>
+                <input name="email" type="email" placeholder="tunombre@ejemplo.com"
+                    class="w-full px-4 py-3 rounded-lg bg-lightestnavy text-white form-input" required>
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold">Fecha y hora de la reunión</label>
+                <input id="appointmentDateTime" name="dateTime" type="text" placeholder="Haz clic para seleccionar..."
+                    readonly class="w-full px-4 py-3 rounded-lg bg-lightestnavy text-white form-input cursor-pointer"
+                    required>
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold">Mensaje</label>
+                <textarea name="message" rows="4" placeholder="Cuéntanos brevemente sobre la reunión"
+                    class="w-full px-4 py-3 rounded-lg bg-lightestnavy text-white form-input"></textarea>
+            </div>
+
+            <button type="submit"
+                class="bg-teal text-navy font-semibold py-3 px-8 rounded-lg shadow-lg transition duration-300 transform hover:scale-105 mx-auto flex items-center justify-center">
+                <i class="bi bi-send-fill mr-2"></i> Enviar solicitud
+            </button>
+        </form>
+
+        <p *ngIf="responseMsg" class="mt-4 text-center">{{ responseMsg }}</p>
+    </div>
+</section>

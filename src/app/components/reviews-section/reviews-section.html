@@ -1,0 +1,129 @@
+<section id="reviews" class="py-20 bg-lightnavy relative overflow-hidden">
+    <!-- Background Accents -->
+    <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-teal/5 rounded-full blur-[100px] pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">Lo que dice nuestra comunidad</h2>
+            <p class="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">Experiencias reales de ciudadanos y
+                profesionales que ya se están capacitando con nosotros.</p>
+            <div class="w-24 h-1 bg-gradient-to-r from-teal to-blue-500 mx-auto mt-6 rounded-full"></div>
+
+            <button (click)="toggleForm()"
+                class="mt-8 btn-primary group relative overflow-hidden px-8 py-3 rounded-full">
+                <span class="relative z-10 flex items-center gap-2">
+                    <i class="bi bi-pencil-square"></i>
+                    {{ showForm ? 'Cerrar Formulario' : 'Dejar mi Opinión' }}
+                </span>
+            </button>
+        </div>
+
+        <!-- Inline Form (no *ngIf delay — uses class toggle for instant show/hide) -->
+        <div class="mb-16 max-w-2xl mx-auto overflow-hidden transition-all duration-500 ease-in-out"
+            [ngClass]="showForm ? 'max-h-[800px] opacity-100' : 'max-h-0 opacity-0'">
+            <div class="glass-form p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold text-white mb-6 text-center">Comparte tu Experiencia</h3>
+
+                <form [formGroup]="reviewForm" (ngSubmit)="onSubmit()" class="space-y-6">
+                    <!-- Company/User Name -->
+                    <div>
+                        <label class="block text-teal text-sm font-bold mb-2">Nombre / Empresa</label>
+                        <input type="text" formControlName="company_name" class="input-field"
+                            placeholder="Tu nombre o el de tu organización">
+                    </div>
+
+                    <!-- Rating -->
+                    <div>
+                        <label class="block text-teal text-sm font-bold mb-2">Calificación</label>
+                        <div class="flex gap-2">
+                            <button type="button" *ngFor="let star of stars" (click)="setRating(star)"
+                                (mouseenter)="hoveredRating = star" (mouseleave)="hoveredRating = 0" class="star-btn"
+                                [ngClass]="(star <= (hoveredRating || reviewForm.get('rating')?.value)) ? 'active' : 'inactive'">
+                                ★
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Comment -->
+                    <div>
+                        <label class="block text-teal text-sm font-bold mb-2">Comentario</label>
+                        <textarea formControlName="comment" rows="4" class="input-field"
+                            placeholder="¿Qué te pareció la experiencia?"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" [disabled]="!reviewForm.valid || isSubmitting"
+                        class="w-full btn-premium py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-teal/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300">
+                        {{ isSubmitting ? 'Enviando...' : 'Publicar Reseña' }}
+                    </button>
+
+                    <!-- Success Message -->
+                    <div *ngIf="submitSuccess"
+                        class="p-4 bg-teal/20 border border-teal rounded-lg text-teal text-center">
+                        ✅ ¡Gracias! Tu reseña ha sido publicada exitosamente.
+                    </div>
+
+                    <!-- Error Message -->
+                    <div *ngIf="submitError"
+                        class="p-4 bg-red-500/20 border border-red-500 rounded-lg text-red-400 text-center">
+                        {{ submitError }}
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Reviews Carousel -->
+        <div class="relative">
+            <!-- Navigation Arrows (only if more than 3 reviews) -->
+            <button *ngIf="allReviews.length > 3" (click)="prevSlide(); stopCarousel(); startCarousel()"
+                class="absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-teal/20 hover:bg-teal/40 text-white flex items-center justify-center transition-all duration-300 backdrop-blur-sm border border-teal/30">
+                ‹
+            </button>
+            <button *ngIf="allReviews.length > 3" (click)="nextSlide(); stopCarousel(); startCarousel()"
+                class="absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-teal/20 hover:bg-teal/40 text-white flex items-center justify-center transition-all duration-300 backdrop-blur-sm border border-teal/30">
+                ›
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 transition-opacity duration-300"
+                [ngClass]="isTransitioning ? 'opacity-0' : 'opacity-100'">
+                <div *ngFor="let review of visibleReviews; let i = index"
+                    class="glass p-8 rounded-2xl border border-white/5 hover:border-teal/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-teal/10 relative group h-full flex flex-col">
+                    <!-- Quote Icon -->
+                    <div class="absolute top-6 right-6 text-teal/20 text-6xl font-serif">"</div>
+
+                    <div class="flex items-center mb-6">
+                        <div
+                            class="w-14 h-14 rounded-full border-2 border-teal/50 overflow-hidden bg-navy flex items-center justify-center text-xl font-bold text-teal">
+                            {{ review.company_name.charAt(0).toUpperCase() }}
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-white font-bold">{{ review.company_name }}</h4>
+                            <p class="text-teal text-sm">Usuario Verificado</p>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 mb-6 italic relative z-10 flex-grow">{{ review.comment || 'Sin comentario.'
+                        }}</p>
+
+                    <div class="flex text-sm mt-auto">
+                        <span *ngFor="let star of stars; let idx = index"
+                            [ngClass]="idx < review.rating ? 'text-yellow-400' : 'text-slate-600'"
+                            class="mr-0.5">★</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Dots -->
+            <div *ngIf="allReviews.length > 3" class="flex justify-center mt-8 gap-2">
+                <button *ngFor="let review of allReviews; let i = index"
+                    (click)="currentIndex = i; updateVisibleReviews(); stopCarousel(); startCarousel()"
+                    class="w-2.5 h-2.5 rounded-full transition-all duration-300"
+                    [ngClass]="i === currentIndex ? 'bg-teal w-6' : 'bg-slate-600 hover:bg-slate-400'">
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
