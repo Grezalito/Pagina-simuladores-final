@@ -48,11 +48,10 @@ const initDB = async () => {
 
     // Create visits table for the visit registry
     await pool.query(`
-      DROP TABLE IF EXISTS visits;
-      CREATE TABLE visits (
+      CREATE TABLE IF NOT EXISTS visits (
         id SERIAL PRIMARY KEY,
         full_name VARCHAR(255) NOT NULL,
-        institution_type VARCHAR(20) NOT NULL DEFAULT 'empresa',
+        institution_type VARCHAR(50) NOT NULL DEFAULT 'empresa',
         institution_name VARCHAR(255) NOT NULL,
         dni VARCHAR(20),
         email VARCHAR(255),
@@ -62,6 +61,9 @@ const initDB = async () => {
         signed BOOLEAN DEFAULT false,
         created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
       );
+
+      -- Alter column just in case it was created with VARCHAR(20) previously
+      ALTER TABLE visits ALTER COLUMN institution_type TYPE VARCHAR(50);
 
       CREATE INDEX IF NOT EXISTS idx_visits_created_at ON visits(created_at DESC);
       CREATE INDEX IF NOT EXISTS idx_visits_institution ON visits(institution_type);

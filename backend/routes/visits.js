@@ -1,13 +1,14 @@
 const express = require('express');
 const { body, validationResult } = require('express-validator');
 const db = require('../db');
+const ExcelJS = require('exceljs');
 
 const router = express.Router();
 
 // Validation
 const visitValidation = [
     body('full_name').trim().notEmpty().withMessage('Nombre requerido'),
-    body('institution_type').isIn(['empresa', 'colegio']).withMessage('Tipo de institución requerido'),
+    body('institution_type').isIn(['empresa', 'colegio', 'gubernamental', 'camaras', 'privado', 'educacion', 'sindicato', 'instituciones']).withMessage('Tipo de institución requerido'),
     body('institution_name').trim().notEmpty().withMessage('Nombre de institución requerido'),
     body('dni').optional().trim(),
     body('email').optional().trim(),
@@ -95,41 +96,66 @@ router.post('/', visitValidation, async (req, res) => {
     }
 });
 
-// GET /api/visits/export - Export all visits as CSV
+// GET /api/visits/export - Export all visits as Excel
 router.get('/export', async (req, res) => {
     try {
         const result = await db.query('SELECT * FROM visits ORDER BY created_at DESC');
         const visits = result.rows;
 
-        const headers = [
-            'ID', 'Nombre Completo', 'Tipo', 'Institución', 'DNI', 'Email', 'Teléfono',
-            'Motivo de Visita', 'Observaciones', 'Firmó', 'Fecha Registro'
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet('Registros');
+
+        worksheet.columns = [
+            { header: 'ID', key: 'id', width: 10 },
+            { header: 'Nombre Completo', key: 'full_name', width: 25 },
+            { header: 'Tipo', key: 'type', width: 30 },
+            { header: 'Institución', key: 'institution', width: 25 },
+            { header: 'DNI', key: 'dni', width: 15 },
+            { header: 'Email', key: 'email', width: 25 },
+            { header: 'Teléfono', key: 'phone', width: 20 },
+            { header: 'Motivo de Visita', key: 'objective', width: 30 },
+            { header: 'Observaciones', key: 'observations', width: 40 },
+            { header: 'Firmó', key: 'signed', width: 10 },
+            { header: 'Fecha Registro', key: 'date', width: 20 },
         ];
 
-        const csvRows = [headers.join(',')];
+        worksheet.getRow(1).font = { bold: true };
+
+        const getTypeLabel = (type) => {
+            const types = {
+                'empresa': 'Empresa Privada',
+                'colegio': 'Colegio',
+                'gubernamental': 'Gubernamental y Político',
+                'camaras': 'Cámaras y Consorcios',
+                'privado': 'Sector Privado',
+                'educacion': 'Educación y Formación',
+                'sindicato': 'Sindicato o Gremio',
+                'instituciones': 'Instituciones y Otros'
+            };
+            return types[type] || type;
+        };
 
         for (const v of visits) {
-            const row = [
-                v.id,
-                `"${(v.full_name || '').replace(/"/g, '""')}"`,
-                v.institution_type === 'empresa' ? 'Empresa' : 'Colegio',
-                `"${(v.institution_name || '').replace(/"/g, '""')}"`,
-                `"${(v.dni || '').replace(/"/g, '""')}"`,
-                `"${(v.email || '').replace(/"/g, '""')}"`,
-                `"${(v.phone || '').replace(/"/g, '""')}"`,
-                `"${(v.visit_objective || '').replace(/"/g, '""')}"`,
-                `"${(v.observations || '').replace(/"/g, '""').replace(/\n/g, ' ')}"`,
-                v.signed ? 'Sí' : 'No',
-                `"${new Date(v.created_at).toLocaleString('es-AR')}"`
-            ];
-            csvRows.push(row.join(','));
+            worksheet.addRow({
+                id: v.id,
+                full_name: v.full_name || '',
+                type: getTypeLabel(v.institution_type),
+                institution: v.institution_name || '',
+                dni: v.dni || '',
+                email: v.email || '',
+                phone: v.phone || '',
+                objective: v.visit_objective || '',
+                observations: v.observations || '',
+                signed: v.signed ? 'Sí' : 'No',
+                date: new Date(v.created_at).toLocaleString('es-AR')
+            });
         }
 
-        const csv = '\uFEFF' + csvRows.join('\n');
-
-        res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-        res.setHeader('Content-Disposition', `attachment; filename=registro_visitas_${new Date().toISOString().slice(0, 10)}.csv`);
-        res.send(csv);
+        res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        res.setHeader('Content-Disposition', `attachment; filename=registro_visitas_${new Date().toISOString().slice(0, 10)}.xlsx`);
+        
+        await workbook.xlsx.write(res);
+        res.end();
     } catch (error) {
         console.error('Error exporting visits:', error);
         res.status(500).json({ error: 'Error al exportar las visitas' });

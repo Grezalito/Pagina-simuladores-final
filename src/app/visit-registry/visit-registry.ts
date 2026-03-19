@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { RouterLink, ActivatedRoute } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 
 interface Visit {
@@ -36,19 +36,33 @@ export class VisitRegistryComponent implements OnInit {
     submitError = '';
     searchTerm = '';
 
+    // Admin state
+    isAdmin = false;
+    showLogin = false;
+    adminPassword = '';
+
     formData: Visit = this.getEmptyForm();
 
     private apiUrl = 'http://localhost:3000/api/visits';
 
-    constructor(private http: HttpClient) { }
+    constructor(
+        private http: HttpClient,
+        private route: ActivatedRoute
+    ) { }
 
     ngOnInit() {
+        this.route.queryParams.subscribe(params => {
+            if (params['login'] === 'true') {
+                this.showLogin = true;
+                this.showForm = false;
+            }
+        });
         this.loadVisits();
     }
 
     getEmptyForm(): Visit {
         return {
-            full_name: '', institution_type: 'empresa', institution_name: '',
+            full_name: '', institution_type: '', institution_name: '',
             dni: '', email: '', phone: '',
             visit_objective: '', observations: '', signed: false
         };
@@ -108,11 +122,42 @@ export class VisitRegistryComponent implements OnInit {
         });
     }
 
+    loginAdmin() {
+        if (this.adminPassword === 'admin123') {
+            this.isAdmin = true;
+            this.showLogin = false;
+            this.adminPassword = '';
+            this.loadVisits();
+        } else {
+            alert('Contraseña incorrecta');
+        }
+    }
+
     getTypeLabel(type: string): string {
-        return type === 'empresa' ? 'Empresa' : 'Colegio';
+        const labels: Record<string, string> = {
+            'gubernamental': 'Gubernamental',
+            'camaras': 'Cámaras y Cons.',
+            'privado': 'Privado',
+            'educacion': 'Educación',
+            'sindicato': 'Sindicato',
+            'instituciones': 'Instituciones',
+            'empresa': 'Privado',
+            'colegio': 'Educación'
+        };
+        return labels[type] || 'Otro';
     }
 
     getTypeIcon(type: string): string {
-        return type === 'empresa' ? 'bi-building' : 'bi-mortarboard';
+        const icons: Record<string, string> = {
+            'gubernamental': 'bi-bank',
+            'camaras': 'bi-diagram-3',
+            'privado': 'bi-building',
+            'educacion': 'bi-mortarboard',
+            'sindicato': 'bi-people',
+            'instituciones': 'bi-globe',
+            'empresa': 'bi-building',
+            'colegio': 'bi-mortarboard'
+        };
+        return icons[type] || 'bi-bookmark';
     }
 }
